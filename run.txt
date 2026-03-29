@@ -1,0 +1,73 @@
+╔══════════════════════════════════════════════════════════════╗
+║              GROCORY AI v2.0 — HOW TO RUN                   ║
+╚══════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. PREREQUISITES
+  ────────────────
+  • Node.js v18+         → https://nodejs.org/
+  • MongoDB Atlas/Local  → https://www.mongodb.com/
+  • Gemini API Key       → https://aistudio.google.com/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  2. BACKEND SETUP (Terminal 1)
+  ─────────────────────────────
+  $ cd server
+  $ npm install
+  $ Create .env file with:
+
+      PORT=5000
+      MONGODB_URI=mongodb+srv://your-connection-string
+      JWT_SECRET=your-secret-key
+      GEMINI_API_KEY=your-gemini-api-key
+
+  $ npm run dev              → Starts Express on port 5000
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  3. FRONTEND SETUP (Terminal 2)
+  ──────────────────────────────
+  $ cd client
+  $ npm install
+  $ npm run dev              → Starts Vite on port 5173
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  4. OPEN THE APPLICATION
+  ───────────────────────
+  → http://localhost:5173
+
+  ⚠ Both backend & frontend must be running simultaneously!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  5. DEFAULT CREDENTIALS
+  ──────────────────────
+  ┌──────────────┬──────────────────────────┬───────────┐
+  │ Role         │ Email                    │ Password  │
+  ├──────────────┼──────────────────────────┼───────────┤
+  │ Admin        │ admin@grocory.ai         │ admin123  │
+  │ Cashier      │ admincashier@grocory.ai  │ admin123  │
+  └──────────────┴──────────────────────────┴───────────┘
+
+  Admin  → Full access (Dashboard, POS, Inventory, Customers,
+           Reports, AI, Staff, Profile, Tax & Discount config)
+  Cashier → POS, Inventory, Customers only
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  6. KEY FEATURES
+  ───────────────
+  • Smart POS with barcode scanning & AI search
+  • Admin-controlled Tax Rate & Discount Rate (0-100%)
+  • PDF report download from Analytics page
+  • AI Assistant powered by Gemini 2.5 Flash
+  • AI-generated Excel & Word reports
+  • Multi-role staff management (RBAC)
+  • Fully responsive — works on mobile & desktop
+  • "Midnight Aurora" glassmorphic design system
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+

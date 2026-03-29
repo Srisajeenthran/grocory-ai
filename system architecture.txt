@@ -1,0 +1,120 @@
+╔══════════════════════════════════════════════════════════════╗
+║          GROCORY AI v2.0 — SYSTEM ARCHITECTURE              ║
+╚══════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. FRONTEND LAYER (React Single Page Application)
+  ─────────────────────────────────────────────────
+  • Framework    : React 19 + Vite (Hot Module Replacement)
+  • Styling      : Tailwind CSS 4 — "Midnight Aurora" design system
+  • State Mgmt   : Redux Toolkit (Auth/Cart) + React Query (Server)
+  • Animations   : Framer Motion (hover effects, page transitions)
+  • Icons        : Lucide React
+  • PDF Export   : jsPDF (pure text API, no html2canvas)
+  • Barcode      : Quagga2 (real-time camera scanning)
+  • Printing     : react-to-print (invoice receipts)
+
+  Pages:
+    Dashboard      → Live stats, alerts, clock, recent orders
+    POS            → Product search, cart, checkout, invoice print
+    Inventory      → CRUD products, barcode display, stock alerts
+    Customers      → Member CRUD, VIP tagging, spend tracking
+    Reports        → Bar charts (weekly/monthly/yearly) + PDF download
+    AI Assistant   → Gemini chat with full store context
+    Staff          → Multi-role user management (Admin/Cashier)
+    Profile        → Image upload, shop name, Tax & Discount config
+    Login          → JWT-based authentication
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  2. API GATEWAY / BACKEND (Node.js + Express)
+  ────────────────────────────────────────────
+  • Authentication : JWT tokens with Role-Based Access Control
+  • Middleware     :
+      - auth.js            → Token verification & role check
+      - aiContextBuilder.js → Injects full DB snapshots into AI prompts
+  • File Services  :
+      - ExcelJS    → Auto-generated .xlsx reports
+      - Docx       → Auto-generated .docx documents
+  • Validation     :
+      - Tax Rate   → 0-100%, Admin-only
+      - Discount   → 0-100%, Admin-only
+
+  API Routes:
+    /api/auth/*        → Login, Register, Profile, Staff CRUD
+    /api/products/*    → Product CRUD
+    /api/orders/*      → Order creation & history
+    /api/customers/*   → Customer CRUD
+    /api/dashboard/*   → Stats + Reports aggregation
+    /api/ai/*          → AI chat + report generation
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  3. AI SERVICE LAYER (Google Gemini Integration)
+  ──────────────────────────────────────────────
+  • LLM            : Gemini 2.5 Flash (large context window)
+  • Context        : Full product catalog + customer data injected
+  • Capabilities   :
+      - Natural language store analysis
+      - Automated Excel/Word report generation
+      - Sales trend interpretation
+      - Stock recommendations
+  • Persistence    : MongoDB ChatSession model for history
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  4. DATA LAYER (MongoDB + Mongoose)
+  ──────────────────────────────────
+  ┌─────────────────┬──────────────────────────────────────────┐
+  │ Model           │ Key Fields                               │
+  ├─────────────────┼──────────────────────────────────────────┤
+  │ User            │ name, email, password, role, shopName,   │
+  │                 │ taxRate, discountRate, profileImage       │
+  ├─────────────────┼──────────────────────────────────────────┤
+  │ Product         │ name, sku, price, stock, category        │
+  ├─────────────────┼──────────────────────────────────────────┤
+  │ Order           │ orderNo, items[], subtotal, taxTotal,    │
+  │                 │ discountTotal, total, paymentMethod      │
+  ├─────────────────┼──────────────────────────────────────────┤
+  │ Customer        │ name, email, phone, visits, totalSpent,  │
+  │                 │ status (Regular/VIP/New)                 │
+  ├─────────────────┼──────────────────────────────────────────┤
+  │ ChatSession     │ userId, messages[], context              │
+  └─────────────────┴──────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  5. BILLING & TAX CALCULATION FLOW
+  ──────────────────────────────────
+  Subtotal       = Sum of (item.price × item.qty)
+  Discount       = Subtotal × (discountRate / 100)
+  Taxable Amount = Subtotal − Discount
+  Tax            = Taxable Amount × (taxRate / 100)
+  Total          = Taxable Amount + Tax
+
+  Tax and Discount rates are set by Admin in Profile settings.
+  Tax is applied AFTER discount (industry standard).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  6. OPERATIONS FLOW
+  ──────────────────
+  User Login → Dashboard (Live Stats)
+       ↓
+  POS: Scan/Search → Add to Cart → Apply Discount & Tax
+       ↓
+  Checkout → Order Created → Inventory Auto-Updated
+       ↓
+  Invoice Print → PDF Report Download → AI Analysis
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  7. RESPONSIVE DESIGN
+  ────────────────────
+  Desktop  : Floating glass navbar, multi-column grids
+  Tablet   : 2-column layouts, collapsible sections
+  Mobile   : Hamburger menu, single-column stacking,
+             compact tables, icon-only buttons
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
